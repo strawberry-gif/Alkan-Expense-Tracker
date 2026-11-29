@@ -1,4 +1,4 @@
-# Expense Tracker
+# Alkan (Expense Tracker)
 
 A personal finance management application designed to help users track income, manage expenses, monitor budgets, and gain insights into their spending habits through organized financial records and visual analytics.
 
@@ -73,9 +73,15 @@ The application aims to make personal finance tracking more accessible through a
 
 4. Run the application:
 
-   ```bash
-   flutter run
-   ```
+  ## Run
+
+flutter pub get
+flutter analyze
+flutter test
+flutter run            # debug (HTTP dev API allowed)
+flutter build apk --release --split-per-abi
+
+
 
 ## Future Improvements
 
