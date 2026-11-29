@@ -1,12 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart'
-    show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
+import 'database/db_platform_init.dart';
 import 'screens/splash_screen.dart';
 import 'services/auth_service.dart';
 import 'services/connectivity_service.dart';
@@ -21,14 +18,7 @@ void main() {
 
 void _bootstrap() {
   WidgetsFlutterBinding.ensureInitialized();
-
-  if (kIsWeb) {
-    databaseFactory = databaseFactoryFfiWeb;
-  } else if (defaultTargetPlatform == TargetPlatform.windows ||
-      defaultTargetPlatform == TargetPlatform.linux) {
-    sqfliteFfiInit();
-    databaseFactory = databaseFactoryFfi;
-  }
+  initDatabaseFactory();
 
   FlutterError.onError = (details) {
     FlutterError.presentError(details);
