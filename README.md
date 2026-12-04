@@ -29,6 +29,7 @@ The application aims to make personal finance tracking more accessible through a
 | UI Development | Flutter Widgets |
 | Data Visualization | Charts and Analytics |
 | AI Integration | AI-Assisted Functionality |
+| SQLite | Local Data Storage |
 
 ## Application Modules
 
