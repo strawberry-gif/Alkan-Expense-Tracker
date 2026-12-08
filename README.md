@@ -110,3 +110,32 @@ GitHub: [@strawberry-gif](https://github.com/strawberry-gif)
 ---
 
 **Expense Tracker** — Making personal finance management more organized, accessible, and insightful.
+
+
+## Download Android APK
+
+You can download the ready-to-install Android APK from the repository's **Releases** page:
+
+https://github.com/strawberry-gif/Alkan-Expense-Tracker/releases
+
+### Create a release
+
+A GitHub Actions workflow automatically builds the Android release APK when a version tag is pushed.
+
+From your local project:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+GitHub Actions builds the APK and attaches it to the matching GitHub Release. You can also run the workflow manually from the **Actions** tab; manual and normal branch builds are available as downloadable workflow artifacts.
+
+### Install
+
+1. Open the Releases page on an Android phone.
+2. Download the APK asset from the latest release.
+3. Open the downloaded APK and follow Android's installation prompts.
+4. If Android asks, allow installation from that browser or file manager.
+
+The APK is for Android devices. Users do not need Flutter or the source repository to install it.
