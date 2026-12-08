@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - main
-    tags:
-      - "v*"
   workflow_dispatch:
 
 permissions:
@@ -38,38 +36,23 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release
 
-      - name: Prepare APK filename
-        shell: bash
-        run: |
-          VERSION="${GITHUB_REF_NAME}"
-          if [[ "${GITHUB_REF_TYPE}" != "tag" ]]; then
-            VERSION="latest"
-          fi
-          cp build/app/outputs/flutter-apk/app-release.apk "Alkan-Expense-Tracker-${VERSION}.apk"
-          echo "APK_FILE=Alkan-Expense-Tracker-${VERSION}.apk" >> "$GITHUB_ENV"
+      - name: Prepare APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk Alkan.apk
 
       - name: Upload APK as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Alkan-Expense-Tracker-APK
-          path: ${{ env.APK_FILE }}
+          name: Alkan-APK
+          path: Alkan.apk
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish first GitHub Release
-        if: github.ref == 'refs/heads/main'
+      - name: Publish ALKAN download release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
+          tag_name: latest
           target_commitish: ${{ github.sha }}
-          name: ALKAN v1.0.0
-          generate_release_notes: true
-          files: ${{ env.APK_FILE }}
-
-      - name: Publish tagged GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          name: ALKAN ${{ github.ref_name }}
-          generate_release_notes: true
-          files: ${{ env.APK_FILE }}
+          name: ALKAN
+          body: Download Alkan.apk below to install ALKAN on your Android device.
+          make_latest: true
+          files: Alkan.apk
